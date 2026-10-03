@@ -51,7 +51,6 @@ erDiagram
         string name
         string email UK
         string password
-        string role "admin / user"
         timestamp created_at
         timestamp updated_at
     }
@@ -61,7 +60,7 @@ erDiagram
         bigint user_id FK "users.id"
         string title
         string author
-        string isbn UK "Nullable / ISBN-13"
+        string isbn UK "ISBN-13 / 重複不可"
         string image_url "Nullable"
         timestamp created_at
         timestamp updated_at
@@ -108,7 +107,7 @@ erDiagram
         bigint user_id FK "users.id"
         bigint book_id FK "books.id"
         string status "planned / reading / completed / expired"
-        date target_date "リマインダー・期限日"
+        date target_date "期日（年/月/日）"
         timestamp created_at
         timestamp updated_at
     }
@@ -127,11 +126,11 @@ erDiagram
 | 書籍一覧（トップ） | GET | `/` または `/books` | 不要 | 10件/P（最新順）※応用で検索・ソート追加 |
 | 書籍詳細 | GET | `/books/{book}` | 不要 | 書籍情報、レビュー、いいね等の表示 |
 | 書籍登録 | GET | `/books/create` | **認証必須** | 全ジャンルをチェックボックス表示 ※応用でISBN検索追加 |
-| 書籍編集 | GET | `/books/{book}/edit` | **認証＋認可必須** | 作成者（所有者）本人のみ閲覧可 |
-| ジャンル一覧 | GET | `/genres` | **認証必須** | 各ジャンルの書籍数カウントを表示 |
+| 書籍編集 | GET | `/books/{book}/edit` | **認証＋認可必須** | 登録者（所有者）本人のみ閲覧可 |
+| ジャンル一覧 | GET | `/genres` | **認証必須** | 各ジャンルの書籍数カウントを表示（一般ユーザー操作可） |
 | ジャンル詳細 | GET | `/genres/{genre}` | **認証必須** | ジャンルに紐づく書籍を10件/Pで表示 |
-| ジャンル登録 | GET | `/genres/create` | **認証必須** | 新規ジャンル登録画面 |
-| ジャンル編集 | GET | `/genres/{genre}/edit` | **認証必須** | ジャンル編集画面 |
+| ジャンル登録 | GET | `/genres/create` | **認証必須** | 新規ジャンル登録画面（一般ユーザー操作可） |
+| ジャンル編集 | GET | `/genres/{genre}/edit` | **認証必須** | ジャンル編集画面（一般ユーザー操作可） |
 | レビュー編集 | GET | `/reviews/{review}/edit` | **認証＋認可必須** | 投稿者本人のみ閲覧可 |
 | お気に入り一覧 | GET | `/favorites` | **認証必須** | ユーザーのお気に入り書籍を10件/Pで表示 |
 | ランキング | GET | `/ranking` | 不要 | レビュー平均評価TOP10を表示 |
@@ -171,7 +170,6 @@ erDiagram
    ```bash
    cp .env.example .env
    ```
-   必要に応じて `.env` 内のデータベース設定（Laravel Sail標準設定）等を確認してください。
 
 3. **依存パッケージのインストール（Docker経由）**
    ```bash
@@ -202,7 +200,7 @@ erDiagram
 
 ### 🔗 開発環境URL
 * **アプリケーションTOP**: [http://localhost](http://localhost)
-* **phpMyAdmin (DB管理)**: [http://localhost:8080](http://localhost:8080) （※Sailのポート設定による）
+* **phpMyAdmin (DB管理)**: [http://localhost:8080](http://localhost:8080)
 
 ---
 
@@ -226,4 +224,4 @@ erDiagram
 ---
 
 ## 作業者
-* **あなたの名前** (ここに名前を記述してください)
+* **あなたの名前**
