@@ -50,66 +50,76 @@ erDiagram
         bigint id PK
         string name
         string email UK
-        string password
+        string password "ハッシュ化"
         timestamp created_at
         timestamp updated_at
     }
 
     books {
         bigint id PK
-        bigint user_id FK "users.id"
+        bigint user_id FK "users.id / 親削除時：子も削除"
         string title
         string author
         string isbn UK "ISBN-13 / 重複不可"
-        string image_url "Nullable"
+        date publication_date
+        text description "Nullable / max:400"
+        text image_url "Nullable"
         timestamp created_at
         timestamp updated_at
     }
 
     genres {
         bigint id PK
-        string name UK
+        bigint user_id FK "user.id / 親削除時：子も削除"
+        string name UK "同一user.idによる重複不可"
         timestamp created_at
         timestamp updated_at
     }
 
     book_genre {
-        bigint book_id PK, FK "books.id"
+        bigint book_id PK, FK "books.id / 親削除時：子も削除"
         bigint genre_id PK, FK "genres.id"
     }
 
     reviews {
         bigint id PK
-        bigint user_id FK "users.id"
-        bigint book_id FK "books.id"
-        text comment
+        bigint user_id FK "users.id / 親削除時：子も削除"
+        bigint book_id FK "books.id / 親削除時：子も削除"
+        text comment "max:400"
         unsigned_tinyint rating "1〜5の整数"
         timestamp created_at
         timestamp updated_at
     }
 
     favorites {
-        bigint user_id PK, FK "users.id"
-        bigint book_id PK, FK "books.id"
+        bigint user_id PK, FK "users.id / 親削除時：子も削除"
+        bigint book_id PK, FK "books.id / 親削除時：子も削除"
         timestamp created_at
         timestamp updated_at
     }
 
     likes {
-        bigint user_id PK, FK "users.id"
-        bigint review_id PK, FK "reviews.id"
+        bigint user_id PK, FK "users.id / 親削除時：子も削除"
+        bigint review_id PK, FK "reviews.id / 親削除時：子も削除"
         timestamp created_at
         timestamp updated_at
     }
 
     reading_plans {
         bigint id PK
-        bigint user_id FK "users.id"
-        bigint book_id FK "books.id"
-        string status "planned / reading / completed / expired"
+        bigint user_id FK "users.id / 親削除時：子も削除"
+        bigint book_id FK "books.id / 親削除時：子も削除"
+        string status "未読/読了"
         date target_date "期日（年/月/日）"
+        date completed_at "完了日（年/月/日）"
         timestamp created_at
         timestamp updated_at
+    }
+
+    password_reset_tokens*Laravel標準 {
+        string email PK
+        string token
+        timestamp created_at "Nullable"
     }
 ```
 
