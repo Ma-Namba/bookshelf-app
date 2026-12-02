@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('book_id')->constrained()->cascadeOnDelete();
             $table->text('comment'); // レビューの本文（長文OKのテキスト型）
-            $table->unsignedTinyInteger('rating'); // 評価の点数（1〜5の小さい整数）
+            $table->unsignedTinyInteger('rating'); // 評価の点数（1〜5の小さい整数が入る）
             $table->timestamps();
         });
     }

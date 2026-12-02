@@ -13,8 +13,12 @@ return new class extends Migration
     {
         Schema::create('genres', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
             $table->timestamps();
+
+            // user_idとnameの組み合わせでユニーク制約を設定
+            $table->unique(['user_id', 'name']);
         });
     }
 
