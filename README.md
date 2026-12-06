@@ -34,17 +34,17 @@ erDiagram
     users ||--o{ books : "登録する"
     users ||--o{ reviews : "投稿する"
     users ||--o{ favorites : "お気に入り登録する"
-    users ||--o{ likes : "いいねする"
+    users ||--o{ review_likes : "いいねする"
     users ||--o{ reading_plans : "計画を立てる"
-
-    books ||--o{ book_genre : "属する"
-    genres ||--o{ book_genre : "紐づく"
 
     books ||--o{ reviews : "レビューされる"
     books ||--o{ favorites : "お気に入りされる"
     books ||--o{ reading_plans : "計画される"
 
-    reviews ||--o{ likes : "いいねされる"
+    books ||--o{ book_genre : "紐づく"
+    genres ||--o{ book_genre : "紐づく"
+
+    reviews ||--o{ review_likes : "いいねされる"
 
     users {
         bigint id PK
@@ -62,7 +62,7 @@ erDiagram
         string author
         string isbn UK "ISBN-13 / 重複不可"
         date publication_date
-        text description "Nullable / max:400"
+        text description "Nullable"
         text image_url "Nullable"
         timestamp created_at
         timestamp updated_at
@@ -70,23 +70,29 @@ erDiagram
 
     genres {
         bigint id PK
-        bigint user_id FK "user.id / 親削除時：子も削除"
-        string name UK "同一user.idによる重複不可"
+        string name UK "重複不可"
         timestamp created_at
         timestamp updated_at
     }
 
     book_genre {
         bigint book_id PK, FK "books.id / 親削除時：子も削除"
-        bigint genre_id PK, FK "genres.id"
+        bigint genre_id PK, FK "genres.id / 親削除時：子も削除"
     }
 
     reviews {
         bigint id PK
         bigint user_id FK "users.id / 親削除時：子も削除"
         bigint book_id FK "books.id / 親削除時：子も削除"
-        text comment "max:400"
+        text comment
         unsigned_tinyint rating "1〜5の整数"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    review_likes {
+        bigint user_id PK, FK "users.id / 親削除時：子も削除"
+        bigint review_id PK, FK "reviews.id / 親削除時：子も削除"
         timestamp created_at
         timestamp updated_at
     }
@@ -98,20 +104,13 @@ erDiagram
         timestamp updated_at
     }
 
-    likes {
-        bigint user_id PK, FK "users.id / 親削除時：子も削除"
-        bigint review_id PK, FK "reviews.id / 親削除時：子も削除"
-        timestamp created_at
-        timestamp updated_at
-    }
-
     reading_plans {
         bigint id PK
         bigint user_id FK "users.id / 親削除時：子も削除"
         bigint book_id FK "books.id / 親削除時：子も削除"
-        string status "未読/読了"
         date target_date "期日（年/月/日）"
-        date completed_at "完了日（年/月/日）"
+        datetime completed_at "Nullable / 完了日（年/月/日）"
+        timestamp notified_at "Nullable / 通知送信日時"
         timestamp created_at
         timestamp updated_at
     }
@@ -121,6 +120,18 @@ erDiagram
         string token
         timestamp created_at "Nullable"
     }
+
+    notifications*Laravel標準 {
+    uuid id PK
+    string type
+    string notifiable_type
+    bigint notifiable_id FK
+    text data
+    timestamp read_at "Nullable"
+    timestamp created_at
+    timestamp updated_at
+}
+
 ```
 
 ---
