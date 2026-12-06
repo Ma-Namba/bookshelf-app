@@ -54,7 +54,7 @@ class User extends Authenticatable
 
     public function favorites(): HasMany
     {
-        return $this->hasMany(Favorite::class);
+        return $this->hasMany(Favorite::class)->withTimestamps();
     }
 
     public function reviews(): HasMany
@@ -69,6 +69,6 @@ class User extends Authenticatable
 
     public function review_likes(): HasMany
     {
-        return $this->hasMany(Review::class);
+        return $this->hasMany(Review::class)->withTimestamps();
     }
 }

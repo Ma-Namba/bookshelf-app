@@ -39,7 +39,7 @@ class Book extends Model
      */
     public function favorites(): HasMany
     {
-        return $this->hasMany(Favorite::class);
+        return $this->hasMany(Favorite::class)->withTimestamps();
     }
 
     public function reviews(): HasMany
@@ -54,7 +54,7 @@ class Book extends Model
 
     public function review_likes(): HasMany
     {
-        return $this->hasMany(ReviewLike::class);
+        return $this->hasMany(ReviewLike::class)->withTimestamps();
     }
 
     public function book_genre(): HasMany

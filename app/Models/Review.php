@@ -40,6 +40,6 @@ class Review extends Model
      */
     public function review_likes(): HasMany
     {
-        return $this->hasMany(ReviewLike::class);
+        return $this->hasMany(ReviewLike::class)->withTimestamps();
     }
 }
