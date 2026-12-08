@@ -12,11 +12,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        $this->call([
+            UserSeeder::class,        // 1. 親（ユーザー）
+            GenreSeeder::class,       // 2. 親（ジャンル）
+            BookSeeder::class,        // 3. 子（書籍 ＋ book_genre中間テーブル）
+            ReviewSeeder::class,      // 4. 子（レビュー）
+            FavoriteSeeder::class,    // 5. 中間（お気に入り）
+            ReviewLikeSeeder::class,  // 6. 中間（レビューいいね）
+            // ReadingPlanSeeder::class, // 7. 子（読書計画）
+        ]);
     }
 }

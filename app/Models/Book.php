@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Book extends Model
@@ -25,7 +26,6 @@ class Book extends Model
         'publication_date' => 'date',
     ];
 
-
     /**
      * このBookが属するテーブルを取得
      */
@@ -39,7 +39,7 @@ class Book extends Model
      */
     public function favorites(): HasMany
     {
-        return $this->hasMany(Favorite::class)->withTimestamps();
+        return $this->hasMany(Favorite::class);
     }
 
     public function reviews(): HasMany
@@ -54,11 +54,11 @@ class Book extends Model
 
     public function review_likes(): HasMany
     {
-        return $this->hasMany(ReviewLike::class)->withTimestamps();
+        return $this->hasMany(ReviewLike::class);
     }
 
-    public function book_genre(): HasMany
+    public function genres(): BelongsToMany
     {
-        return $this->hasMany(BookGenre::class);
+        return $this->belongsToMany(Genre::class);
     }
 }
