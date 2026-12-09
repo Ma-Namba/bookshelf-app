@@ -47,12 +47,12 @@ class Book extends Model
         return $this->hasMany(Review::class);
     }
 
-    public function reading_plans(): HasMany
+    public function readingPlans(): HasMany
     {
         return $this->hasMany(ReadingPlan::class);
     }
 
-    public function review_likes(): HasMany
+    public function reviewLikes(): HasMany
     {
         return $this->hasMany(ReviewLike::class);
     }

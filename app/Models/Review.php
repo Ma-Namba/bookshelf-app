@@ -31,7 +31,7 @@ class Review extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function books(): BelongsTo
+    public function book(): BelongsTo
     {
         return $this->belongsTo(Book::class);
     }
@@ -39,7 +39,7 @@ class Review extends Model
     /**
      * このReviewに属するテーブルを取得
      */
-    public function review_likes(): HasMany
+    public function reviewLikes(): HasMany
     {
         return $this->hasMany(ReviewLike::class);
     }

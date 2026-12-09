@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('book_id')->constrained()->cascadeOnDelete();
             $table->date('target_date'); // 期日（年/月/日）
             $table->date('completed_at')->nullable(); // 完了日（年/月/日）
+            $table->timestamp('notified_at')->nullable();
             $table->timestamps();
         });
     }

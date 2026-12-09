@@ -36,12 +36,12 @@ class ReadingPlan extends Model
     /**
      * このReadingPlanが属するテーブルを取得
      */
-    public function users(): BelongsTo
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function books(): BelongsTo
+    public function book(): BelongsTo
     {
         return $this->belongsTo(Book::class);
     }
