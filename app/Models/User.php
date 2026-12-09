@@ -70,7 +70,7 @@ class User extends Authenticatable
 
     public function reviewLikes(): BelongsToMany
     {
-        return $this->belongsToMany(Review::class)->withTimestamps();
+        return $this->belongsToMany(Review::class, 'review_likes')->withTimestamps();
     }
 
     public function favoriteBooks(): BelongsToMany
