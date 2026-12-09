@@ -34,84 +34,104 @@ erDiagram
     users ||--o{ books : "登録する"
     users ||--o{ reviews : "投稿する"
     users ||--o{ favorites : "お気に入り登録する"
-    users ||--o{ likes : "いいねする"
+    users ||--o{ review_likes : "いいねする"
     users ||--o{ reading_plans : "計画を立てる"
-
-    books ||--o{ book_genre : "属する"
-    genres ||--o{ book_genre : "紐づく"
 
     books ||--o{ reviews : "レビューされる"
     books ||--o{ favorites : "お気に入りされる"
     books ||--o{ reading_plans : "計画される"
 
-    reviews ||--o{ likes : "いいねされる"
+    books ||--o{ book_genre : "紐づく"
+    genres ||--o{ book_genre : "紐づく"
+
+    reviews ||--o{ review_likes : "いいねされる"
 
     users {
         bigint id PK
         string name
         string email UK
-        string password
-        string role "admin / user"
+        string password "ハッシュ化"
         timestamp created_at
         timestamp updated_at
     }
 
     books {
         bigint id PK
-        bigint user_id FK "users.id"
+        bigint user_id FK "users.id / 親削除時：子も削除"
         string title
         string author
-        string isbn UK "Nullable / ISBN-13"
-        string image_url "Nullable"
+        string isbn UK "ISBN-13 / 重複不可"
+        date publication_date
+        text description "Nullable"
+        text image_url "Nullable"
         timestamp created_at
         timestamp updated_at
     }
 
     genres {
         bigint id PK
-        string name UK
+        string name UK "重複不可"
         timestamp created_at
         timestamp updated_at
     }
 
     book_genre {
-        bigint book_id PK, FK "books.id"
-        bigint genre_id PK, FK "genres.id"
+        bigint book_id PK, FK "books.id / 親削除時：子も削除"
+        bigint genre_id PK, FK "genres.id / 親削除時：子も削除"
     }
 
     reviews {
         bigint id PK
-        bigint user_id FK "users.id"
-        bigint book_id FK "books.id"
+        bigint user_id FK "users.id / 親削除時：子も削除"
+        bigint book_id FK "books.id / 親削除時：子も削除"
         text comment
         unsigned_tinyint rating "1〜5の整数"
         timestamp created_at
         timestamp updated_at
     }
 
-    favorites {
-        bigint user_id PK, FK "users.id"
-        bigint book_id PK, FK "books.id"
+    review_likes {
+        bigint user_id PK, FK "users.id / 親削除時：子も削除"
+        bigint review_id PK, FK "reviews.id / 親削除時：子も削除"
         timestamp created_at
         timestamp updated_at
     }
 
-    likes {
-        bigint user_id PK, FK "users.id"
-        bigint review_id PK, FK "reviews.id"
+    favorites {
+        bigint user_id PK, FK "users.id / 親削除時：子も削除"
+        bigint book_id PK, FK "books.id / 親削除時：子も削除"
         timestamp created_at
         timestamp updated_at
     }
 
     reading_plans {
         bigint id PK
-        bigint user_id FK "users.id"
-        bigint book_id FK "books.id"
-        string status "planned / reading / completed / expired"
-        date target_date "リマインダー・期限日"
+        bigint user_id FK "users.id / 親削除時：子も削除"
+        bigint book_id FK "books.id / 親削除時：子も削除"
+        date target_date "期日（年/月/日）"
+        datetime completed_at "Nullable / 完了日（年/月/日）"
+        timestamp notified_at "Nullable / 通知送信日時"
         timestamp created_at
         timestamp updated_at
     }
+
+    password_reset_tokens*Laravel標準 {
+        string email PK
+        string token
+        timestamp created_at "Nullable"
+    }
+
+    notifications*Laravel標準 {
+    uuid id PK
+    string type
+    string notifiable_type
+    bigint notifiable_id FK
+    text data
+    timestamp read_at "Nullable"
+    timestamp created_at
+    timestamp updated_at
+}
+
 ```
 
 ---
@@ -127,11 +147,11 @@ erDiagram
 | 書籍一覧（トップ） | GET | `/` または `/books` | 不要 | 10件/P（最新順）※応用で検索・ソート追加 |
 | 書籍詳細 | GET | `/books/{book}` | 不要 | 書籍情報、レビュー、いいね等の表示 |
 | 書籍登録 | GET | `/books/create` | **認証必須** | 全ジャンルをチェックボックス表示 ※応用でISBN検索追加 |
-| 書籍編集 | GET | `/books/{book}/edit` | **認証＋認可必須** | 作成者（所有者）本人のみ閲覧可 |
-| ジャンル一覧 | GET | `/genres` | **認証必須** | 各ジャンルの書籍数カウントを表示 |
+| 書籍編集 | GET | `/books/{book}/edit` | **認証＋認可必須** | 登録者（所有者）本人のみ閲覧可 |
+| ジャンル一覧 | GET | `/genres` | **認証必須** | 各ジャンルの書籍数カウントを表示（一般ユーザー操作可） |
 | ジャンル詳細 | GET | `/genres/{genre}` | **認証必須** | ジャンルに紐づく書籍を10件/Pで表示 |
-| ジャンル登録 | GET | `/genres/create` | **認証必須** | 新規ジャンル登録画面 |
-| ジャンル編集 | GET | `/genres/{genre}/edit` | **認証必須** | ジャンル編集画面 |
+| ジャンル登録 | GET | `/genres/create` | **認証必須** | 新規ジャンル登録画面（一般ユーザー操作可） |
+| ジャンル編集 | GET | `/genres/{genre}/edit` | **認証必須** | ジャンル編集画面（一般ユーザー操作可） |
 | レビュー編集 | GET | `/reviews/{review}/edit` | **認証＋認可必須** | 投稿者本人のみ閲覧可 |
 | お気に入り一覧 | GET | `/favorites` | **認証必須** | ユーザーのお気に入り書籍を10件/Pで表示 |
 | ランキング | GET | `/ranking` | 不要 | レビュー平均評価TOP10を表示 |
@@ -171,7 +191,6 @@ erDiagram
    ```bash
    cp .env.example .env
    ```
-   必要に応じて `.env` 内のデータベース設定（Laravel Sail標準設定）等を確認してください。
 
 3. **依存パッケージのインストール（Docker経由）**
    ```bash
@@ -202,7 +221,7 @@ erDiagram
 
 ### 🔗 開発環境URL
 * **アプリケーションTOP**: [http://localhost](http://localhost)
-* **phpMyAdmin (DB管理)**: [http://localhost:8080](http://localhost:8080) （※Sailのポート設定による）
+* **phpMyAdmin (DB管理)**: [http://localhost:8080](http://localhost:8080)
 
 ---
 
@@ -226,4 +245,4 @@ erDiagram
 ---
 
 ## 作業者
-* **あなたの名前** (ここに名前を記述してください)
+* **あなたの名前**
