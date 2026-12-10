@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GenreController;
 
 // --------------------------------------------------
 // 1. 公開ルート（未ログインでもアクセス可能）
@@ -24,13 +25,7 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/books/{book}', fn () => response('', 200))->name('books.destroy');
 
     // ジャンル管理（全画面認証必須）
-    Route::get('/genres', fn () => response('Genres Index', 200))->name('genres.index');
-    Route::get('/genres/create', fn () => response('Genres Create', 200))->name('genres.create');
-    Route::post('/genres', fn () => response('', 201))->name('genres.store');
-    Route::get('/genres/{genre}', fn () => response('Genres Show', 200))->name('genres.show');
-    Route::get('/genres/{genre}/edit', fn () => response('Genres Edit', 200))->name('genres.edit');
-    Route::put('/genres/{genre}', fn () => response('', 200))->name('genres.update');
-    Route::delete('/genres/{genre}', fn () => response('', 200))->name('genres.destroy');
+    Route::resource('genres', GenreController::class);
 
     // レビュー編集
     Route::get('/reviews/{review}/edit', fn () => response('Reviews Edit', 200))->name('reviews.edit');
