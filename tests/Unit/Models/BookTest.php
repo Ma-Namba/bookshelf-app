@@ -33,12 +33,12 @@ class BookTest extends TestCase
         $this->assertInstanceOf(ReadingPlan::class, $book->readingPlans->first());
     }
 
-    public function test_publication_dateが_carbonインスタンスにキャストされること(): void
+    public function test_published_dateが_carbonインスタンスにキャストされること(): void
     {
         $book = Book::factory()->create([
-            'publication_date' => '2026-01-01',
+            'published_date' => '2026-01-01',
         ]);
 
-        $this->assertInstanceOf(Carbon::class, $book->publication_date);
+        $this->assertInstanceOf(Carbon::class, $book->published_date);
     }
 }

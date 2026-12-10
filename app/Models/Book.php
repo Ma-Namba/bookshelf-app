@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Book extends Model
 {
@@ -17,13 +18,13 @@ class Book extends Model
         'title',
         'author',
         'isbn',
-        'publication_date',
+        'published_date',
         'description',
         'image_url',
     ];
 
     protected $casts = [
-        'publication_date' => 'date',
+        'published_date' => 'date',
     ];
 
     /**
