@@ -17,13 +17,13 @@ class Book extends Model
         'title',
         'author',
         'isbn',
-        'publication_date',
+        'published_date',
         'description',
         'image_url',
     ];
 
     protected $casts = [
-        'publication_date' => 'date',
+        'published_date' => 'date',
     ];
 
     /**

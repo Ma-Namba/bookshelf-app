@@ -23,7 +23,7 @@ class BookFactory extends Factory
             'title' => fake()->realText(20),
             'author' => fake()->name(),
             'isbn' => fake()->unique()->isbn13(),
-            'publication_date' => fake()->date(),
+            'published_date' => fake()->date(),
             'description' => fake()->realText(100),
             'image_url' => null,
         ];
