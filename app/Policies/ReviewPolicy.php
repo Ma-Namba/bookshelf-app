@@ -17,4 +17,3 @@ class ReviewPolicy
         return $user->id === $review->user_id;
     }
 }
-
