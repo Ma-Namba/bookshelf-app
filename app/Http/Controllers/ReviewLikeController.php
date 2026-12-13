@@ -13,7 +13,7 @@ class ReviewLikeController extends Controller
         /** @var \App\Models\User $user */
         $user = $request->user();
 
-        $user->likedReviews()->toggle($review->id);
+        $user->reviewLikes()->toggle($review->id);
 
         return back();
     }
