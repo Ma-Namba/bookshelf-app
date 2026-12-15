@@ -11,6 +11,8 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property Carbon $published_date
+ * @property-read float|int|string|null $reviews_avg_rating
+ * @property-read int|null $reviews_count
  */
 class Book extends Model
 {

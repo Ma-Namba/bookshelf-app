@@ -22,7 +22,7 @@ class BookController extends Controller
             ->withAvg('reviews', 'rating')
             ->withCount('reviews');
 
-        if (!empty($validated['keyword'])) {
+        if (! empty($validated['keyword'])) {
             $keyword = $validated['keyword'];
             $query->where(function ($q) use ($keyword): void {
                 $q->where('title', 'like', "%{$keyword}%")
@@ -30,9 +30,9 @@ class BookController extends Controller
             });
         }
 
-        if (!empty($validated['genre_id'])) {
+        if (! empty($validated['genre_id'])) {
             $genreId = $validated['genre_id'];
-            $query->whereHas('genres', fn($q) => $q->where('genres.id', $genreId));
+            $query->whereHas('genres', fn ($q) => $q->where('genres.id', $genreId));
         }
 
         $perPage = $validated['per_page'] ?? 10;

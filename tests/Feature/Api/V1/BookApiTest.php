@@ -14,7 +14,7 @@ class BookApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_AP01_書籍一覧APIで検索とジャンル絞り込みおよびページネーションができること(): void
+    public function test_a_p01_書籍一覧_ap_iで検索とジャンル絞り込みおよびページネーションができること(): void
     {
         $targetGenre = Genre::factory()->create(['name' => '技術書']);
         $otherGenre = Genre::factory()->create(['name' => '小説']);
@@ -73,7 +73,7 @@ class BookApiTest extends TestCase
             ->assertJsonValidationErrors(['genre_id']);
     }
 
-    public function test_AP02_書籍詳細APIでジャンルとレビュー付きの詳細が取得でき存在しないIDは404になること(): void
+    public function test_a_p02_書籍詳細_ap_iでジャンルとレビュー付きの詳細が取得でき存在しない_i_dは404になること(): void
     {
         $reviewer = User::factory()->create(['name' => 'レビュアー太郎']);
         $book = Book::factory()->create(['title' => '詳細テスト本']);
@@ -103,7 +103,7 @@ class BookApiTest extends TestCase
             ->assertStatus(404);
     }
 
-    public function test_AP03_書籍登録APIで新規登録できバリデーションエラー時は日本語メッセージが返ること(): void
+    public function test_a_p03_書籍登録_ap_iで新規登録できバリデーションエラー時は日本語メッセージが返ること(): void
     {
         $user = User::factory()->create();
         $genre = Genre::factory()->create();
@@ -146,7 +146,7 @@ class BookApiTest extends TestCase
         $this->assertStringContainsString('タイトル', $errors['title'][0]);
     }
 
-    public function test_AP04_書籍更新APIで更新でき自身のISBNは重複除外され存在しないIDは404になること(): void
+    public function test_a_p04_書籍更新_ap_iで更新でき自身の_isb_nは重複除外され存在しない_i_dは404になること(): void
     {
         $user = User::factory()->create();
         $book = Book::factory()->create([
@@ -186,7 +186,7 @@ class BookApiTest extends TestCase
         ])->assertStatus(404);
     }
 
-    public function test_AP05_書籍削除APIで書籍と関連データが削除され204が返ること(): void
+    public function test_a_p05_書籍削除_ap_iで書籍と関連データが削除され204が返ること(): void
     {
         $user = User::factory()->create();
         $book = Book::factory()->create(['user_id' => $user->id]);
@@ -205,4 +205,3 @@ class BookApiTest extends TestCase
         $this->assertDatabaseMissing('favorites', ['book_id' => $book->id]);
     }
 }
-
