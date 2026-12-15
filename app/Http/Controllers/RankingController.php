@@ -13,7 +13,7 @@ class RankingController extends Controller
             ->withAvg('reviews', 'rating')
             ->withCount('reviews')
             ->orderByDesc('reviews_avg_rating')
-            ->orderByDesc('reviews_count')
+            ->orderBy('id') // ← クライアント指定の「ID昇順」に変更
             ->take(10)
             ->get();
 
