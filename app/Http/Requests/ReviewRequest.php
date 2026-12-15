@@ -18,7 +18,7 @@ class ReviewRequest extends FormRequest
     {
         return [
             'rating' => ['required', 'integer', 'between:1,5'],
-            'comment' => ['nullable', 'string'],
+            'comment' => ['required', 'string', 'max:1000'], // ← クライアント指定で必須・最大1000文字に変更
         ];
     }
 }
