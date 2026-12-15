@@ -42,19 +42,28 @@ class ReviewTest extends TestCase
         $book = Book::factory()->create();
         $review = Review::factory()->create(['user_id' => $user->id, 'book_id' => $book->id]);
 
-        // 投稿時（0以下・6以上・未入力）
+        // 1. 投稿時（評価範囲外・コメント未入力・1001文字以上）
         $this->actingAs($user)
-            ->post("/books/{$book->id}/reviews", ['rating' => 6])
-            ->assertSessionHasErrors(['rating']);
+            ->post("/books/{$book->id}/reviews", [
+                'rating' => 6,
+                'comment' => '',
+            ])
+            ->assertSessionHasErrors(['rating', 'comment']);
 
         $this->actingAs($user)
-            ->post("/books/{$book->id}/reviews", ['rating' => 0])
-            ->assertSessionHasErrors(['rating']);
+            ->post("/books/{$book->id}/reviews", [
+                'rating' => 0,
+                'comment' => str_repeat('あ', 1001),
+            ])
+            ->assertSessionHasErrors(['rating', 'comment']);
 
-        // 編集時
+        // 2. 編集時（評価範囲外・コメント未入力）
         $this->actingAs($user)
-            ->put("/reviews/{$review->id}", ['rating' => 6])
-            ->assertSessionHasErrors(['rating']);
+            ->put("/reviews/{$review->id}", [
+                'rating' => 6,
+                'comment' => '',
+            ])
+            ->assertSessionHasErrors(['rating', 'comment']);
     }
 
     public function test_投稿者本人がレビューを更新および削除できること(): void
@@ -95,7 +104,10 @@ class ReviewTest extends TestCase
         $review = Review::factory()->create(['user_id' => $owner->id]);
 
         $this->actingAs($otherUser)->get("/reviews/{$review->id}/edit")->assertForbidden();
-        $this->actingAs($otherUser)->put("/reviews/{$review->id}", ['rating' => 1])->assertForbidden();
+        $this->actingAs($otherUser)->put("/reviews/{$review->id}", [
+            'rating' => 1,
+            'comment' => '不正な更新テスト', // ← この1行を追加
+        ])->assertForbidden();
         $this->actingAs($otherUser)->delete("/reviews/{$review->id}")->assertForbidden();
 
         $this->assertDatabaseHas('reviews', ['id' => $review->id]);
