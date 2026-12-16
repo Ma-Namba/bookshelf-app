@@ -35,7 +35,7 @@ class BookController extends Controller
             $query->whereHas('genres', fn ($q) => $q->where('genres.id', $genreId));
         }
 
-        $perPage = $validated['per_page'] ?? 10;
+        $perPage = $validated['per_page'] ?? 20; // ← クライアント確認で10->20に変更
         $books = $query->latest()->paginate($perPage);
 
         return BookResource::collection($books);

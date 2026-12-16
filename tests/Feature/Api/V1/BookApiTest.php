@@ -71,6 +71,11 @@ class BookApiTest extends TestCase
         $this->getJson('/api/v1/books?genre_id=99999')
             ->assertStatus(422)
             ->assertJsonValidationErrors(['genre_id']);
+
+        // 4. per_page未指定時はデフォルト20件になること
+        $this->getJson('/api/v1/books')
+            ->assertStatus(200)
+            ->assertJsonPath('meta.per_page', 20);
     }
 
     public function test_a_p02_書籍詳細_ap_iでジャンルとレビュー付きの詳細が取得でき存在しない_i_dは404になること(): void
@@ -100,7 +105,10 @@ class BookApiTest extends TestCase
 
         // 2. 存在しないID（404）
         $this->getJson('/api/v1/books/99999')
-            ->assertStatus(404);
+            ->assertStatus(404)
+            ->assertExactJson([
+                'error' => '書籍が見つかりませんでした。',
+            ]);
     }
 
     public function test_a_p03_書籍登録_ap_iで新規登録できバリデーションエラー時は日本語メッセージが返ること(): void
@@ -183,7 +191,11 @@ class BookApiTest extends TestCase
             'isbn' => '9784000000099',
             'published_date' => '2026-04-01',
             'genres' => [$genre->id],
-        ])->assertStatus(404);
+        ])
+            ->assertStatus(404)
+            ->assertExactJson([
+                'error' => '書籍が見つかりませんでした。',
+            ]);
     }
 
     public function test_a_p05_書籍削除_ap_iで書籍と関連データが削除され204が返ること(): void
