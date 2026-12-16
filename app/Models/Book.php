@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
- * @property Carbon $published_date
+ * @property Carbon|null $published_date // 応用要件：published_date: NOT NULL → nullable に変更のため
  * @property-read float|int|string|null $reviews_avg_rating
  * @property-read int|null $reviews_count
  */
