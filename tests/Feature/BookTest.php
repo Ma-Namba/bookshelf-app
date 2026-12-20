@@ -70,15 +70,14 @@ class BookTest extends TestCase
         $user = User::factory()->create();
         Book::factory()->create(['isbn' => '9784000000001']);
 
-        // 1. 必須項目が空・ジャンル未選択
+        // 1. 必須項目が空・ジャンル未選択（published_dateは任意項目となったため除外）
         $responseEmpty = $this->actingAs($user)->post('/books', [
             'title' => '',
             'author' => '',
             'isbn' => '',
-            'published_date' => '',
             'genres' => [],
         ]);
-        $responseEmpty->assertSessionHasErrors(['title', 'author', 'isbn', 'published_date', 'genres']);
+        $responseEmpty->assertSessionHasErrors(['title', 'author', 'isbn', 'genres']); // ← 'published_date' を削除
 
         // 2. ISBN重複・不正な日付・不正なURL
         $responseInvalid = $this->actingAs($user)->post('/books', [
