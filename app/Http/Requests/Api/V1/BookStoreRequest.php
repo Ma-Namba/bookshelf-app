@@ -20,7 +20,7 @@ class BookStoreRequest extends FormRequest
             'user_id' => ['required', 'integer', 'exists:users,id'],
             'title' => ['required', 'string', 'max:255'],
             'author' => ['required', 'string', 'max:255'],
-            'isbn' => ['required', 'digits:13', 'unique:books,isbn'],
+            'isbn' => ['required', 'digits:13', 'unique:books,isbn', 'string'],
             'published_date' => ['nullable', 'date'], // ← required から nullable に変更
             'description' => ['nullable', 'string'],
             'image_url' => ['nullable', 'url', 'max:2048'],

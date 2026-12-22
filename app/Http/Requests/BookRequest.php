@@ -28,12 +28,13 @@ class BookRequest extends FormRequest
             'author' => ['required', 'string', 'max:255'],
             'isbn' => [
                 'required',
+                'string',
                 'digits:13',
                 Rule::unique('books', 'isbn')->ignore($this->route('book')),
             ],
             'published_date' => ['nullable', 'date'], // ← required から nullable に変更
             'description' => ['nullable', 'string'],
-            'image_url' => ['nullable', 'url', 'max:2048'],
+            'image_url' => ['nullable', 'url', 'max:255'],
             'genres' => ['required', 'array', 'min:1'],
             'genres.*' => ['integer', 'exists:genres,id'],
         ];

@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class BookSearchRequest extends FormRequest
 {
@@ -20,7 +19,7 @@ class BookSearchRequest extends FormRequest
         return [
             'keyword' => ['nullable', 'string', 'max:255'],
             'genre' => ['nullable', 'integer', 'exists:genres,id'],
-            'sort' => ['nullable', 'string', Rule::in(['newest', 'oldest', 'rating', 'title'])],
+            'sort' => ['nullable', 'string'],
         ];
     }
 }
