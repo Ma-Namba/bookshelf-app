@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\BookRequest;
+use App\Http\Requests\BookSearchRequest;
 use App\Models\Book;
 use App\Models\Genre;
 use App\Models\User;
@@ -14,15 +15,26 @@ class BookController extends Controller
 {
     /**
      * Display a listing of the resource.
+     * index() メソッドを更新し、BookSearchRequest で検証した条件を Book::search() に渡し、
+     * あわせてプルダウン用の $genres もビューへ渡します。
      */
-    public function index(): View
+    /**
+     * @param BookSearchRequest $request
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
+     */
+    public function index(BookSearchRequest $request): View
     {
+        $validated = $request->validated();
+
         $books = Book::with(['genres'])
             ->withAvg('reviews', 'rating')
-            ->latest()
-            ->paginate(10);
+            ->search($validated)
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('books.index', compact('books'));
+        $genres = Genre::all();
+
+        return view('books.index', compact('books', 'genres'));
     }
 
     /**
