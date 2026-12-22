@@ -32,7 +32,11 @@ class CreateNewUser implements CreatesNewUsers
                 Rule::unique(User::class),
             ],
             'password' => $this->passwordRules(),
-        ])->validate();
+        ],
+            [],
+            [
+                'name' => 'お名前',
+            ])->validate();
 
         return User::create([
             'name' => $input['name'],

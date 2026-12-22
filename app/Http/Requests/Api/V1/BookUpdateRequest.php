@@ -23,6 +23,7 @@ class BookUpdateRequest extends FormRequest
             'author' => ['required', 'string', 'max:255'],
             'isbn' => [
                 'required',
+                'string',
                 'digits:13',
                 Rule::unique('books', 'isbn')->ignore($this->route('book')),
             ],
