@@ -18,10 +18,6 @@ class BookController extends Controller
      * index() メソッドを更新し、BookSearchRequest で検証した条件を Book::search() に渡し、
      * あわせてプルダウン用の $genres もビューへ渡します。
      */
-    /**
-     * @param BookSearchRequest $request
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
-     */
     public function index(BookSearchRequest $request): View
     {
         $validated = $request->validated();
