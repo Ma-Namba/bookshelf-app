@@ -36,6 +36,15 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
     Route::post('/reviews/{review}/like', [ReviewLikeController::class, 'toggle'])->name('reviews.like');
+
+    // ▼ Issue 9・10 で本実装する仮ルート（Advanced版 navigation.blade.php のエラー防止用）
+    Route::get('/reports', fn () => response('My Reports', 200))->name('reports.index');
+    Route::get('/reading-plans', fn () => response('Reading Plans', 200))->name('reading-plans.index');
+    Route::get('/reading-plans/create', fn () => response('Create Plan', 200))->name('reading-plans.create');
+    Route::get('/reading-plans/{readingPlan}/edit', fn () => response('Edit Plan', 200))->name('reading-plans.edit');
+    Route::get('/notifications', fn () => response('Notifications', 200))->name('notifications.index');
+    Route::patch('/notifications/{notification}/read', fn () => back())->name('notifications.read');
+    Route::patch('/notifications/read-all', fn () => back())->name('notifications.read-all');
 });
 
 // 3. パラメータ付き公開ルート
