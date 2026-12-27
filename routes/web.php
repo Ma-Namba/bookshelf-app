@@ -4,6 +4,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\RankingController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ReviewLikeController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,9 @@ Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index
 // 2. 認証必須ルート（未ログイン時は /login へリダイレクト）
 // --------------------------------------------------
 Route::middleware('auth')->group(function (): void {
+    // ▼ 必ず Route::get('/books/{book}') より上に書く！
+    Route::get('/books/isbn/{isbn}', [BookController::class, 'fetchByIsbn'])->name('books.isbn');
+
     // 書籍CRUD
     Route::resource('books', BookController::class)->except(['index', 'show']);
 
@@ -37,8 +41,10 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
     Route::post('/reviews/{review}/like', [ReviewLikeController::class, 'toggle'])->name('reviews.like');
 
-    // ▼ Issue 9・10 で本実装する仮ルート（Advanced版 navigation.blade.php のエラー防止用）
-    Route::get('/reports', fn () => response('My Reports', 200))->name('reports.index');
+    // マイ読書レポート（本実装）
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+
+    // Issue 10 で本実装する仮ルート
     Route::get('/reading-plans', fn () => response('Reading Plans', 200))->name('reading-plans.index');
     Route::get('/reading-plans/create', fn () => response('Create Plan', 200))->name('reading-plans.create');
     Route::get('/reading-plans/{readingPlan}/edit', fn () => response('Edit Plan', 200))->name('reading-plans.edit');
@@ -48,4 +54,5 @@ Route::middleware('auth')->group(function (): void {
 });
 
 // 3. パラメータ付き公開ルート
+// ▼ パラメータ付き公開ルートは一番下
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
