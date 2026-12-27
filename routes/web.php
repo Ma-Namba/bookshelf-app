@@ -21,6 +21,9 @@ Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index
 // 2. 認証必須ルート（未ログイン時は /login へリダイレクト）
 // --------------------------------------------------
 Route::middleware('auth')->group(function (): void {
+    // ▼ 必ず Route::get('/books/{book}') より上に書く！
+    Route::get('/books/isbn/{isbn}', [BookController::class, 'fetchByIsbn'])->name('books.isbn');
+
     // 書籍CRUD
     Route::resource('books', BookController::class)->except(['index', 'show']);
 
@@ -51,4 +54,5 @@ Route::middleware('auth')->group(function (): void {
 });
 
 // 3. パラメータ付き公開ルート
+// ▼ パラメータ付き公開ルートは一番下
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
