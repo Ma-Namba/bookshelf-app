@@ -81,7 +81,7 @@ class ReadingReportService
         $genreRatings = collect($genreMap)
             ->map(function (array $item): array {
                 $count = count($item['ratings']);
-                $avg = $count > 0 ? round(array_sum($item['ratings']) / $count, 1) : 0.0;
+                $avg = round(array_sum($item['ratings']) / $count, 1);
 
                 return [
                     'id' => $item['id'],
@@ -90,6 +90,7 @@ class ReadingReportService
                     'average_rating' => $avg,
                 ];
             })
+
             ->sort(function (array $a, array $b): int {
                 if ($a['average_rating'] !== $b['average_rating']) {
                     return $b['average_rating'] <=> $a['average_rating'];
