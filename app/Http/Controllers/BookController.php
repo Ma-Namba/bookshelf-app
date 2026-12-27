@@ -10,6 +10,9 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
+// app/Http/Controllers/BookController.php の use 宣言に追加
+use App\Services\GoogleBooksService;
+use Illuminate\Http\JsonResponse;
 
 class BookController extends Controller
 {
@@ -112,4 +115,34 @@ class BookController extends Controller
             ->route('books.index')
             ->with('success', '書籍を削除しました。');
     }
+
+    // BookController クラス内にメソッドを追加
+    public function fetchByIsbn(string $isbn, GoogleBooksService $googleBooksService): JsonResponse
+    {
+        if (preg_match('/^\d{13}$/', $isbn) !== 1) {
+            return response()->json([
+                'error' => 'ISBNは13桁で入力してください。',
+            ], 422);
+        }
+
+        try {
+            $bookData = $googleBooksService->fetchByIsbn($isbn);
+        } catch (\RuntimeException $e) {
+            $status = $e->getCode() === 429 ? 429 : 500;
+
+            return response()->json([
+                'error' => $e->getMessage(),
+            ], $status);
+        }
+
+        if ($bookData === null) {
+            return response()->json([
+                'error' => '書籍が見つかりませんでした。',
+            ], 404);
+        }
+
+        return response()->json($bookData, 200);
+    }
+
+
 }
