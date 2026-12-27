@@ -7,12 +7,12 @@ use App\Http\Requests\BookSearchRequest;
 use App\Models\Book;
 use App\Models\Genre;
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Gate;
-use Illuminate\View\View;
-// app/Http/Controllers/BookController.php の use 宣言に追加
 use App\Services\GoogleBooksService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+// app/Http/Controllers/BookController.php の use 宣言に追加
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class BookController extends Controller
 {
@@ -143,6 +143,4 @@ class BookController extends Controller
 
         return response()->json($bookData, 200);
     }
-
-
 }

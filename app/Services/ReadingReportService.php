@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Book;
 use App\Models\Review;
 use App\Models\User;
 use Illuminate\Support\Collection;
@@ -32,12 +33,12 @@ class ReadingReportService
         // 2. 評価分布（インデックス0が★1、インデックス4が★5のCollection）
         $countsByRating = $reviews->countBy('rating');
         $ratingDistribution = collect([1, 2, 3, 4, 5])->map(
-            fn(int $star): int => (int) ($countsByRating->get($star, 0))
+            fn (int $star): int => (int) ($countsByRating->get($star, 0))
         );
 
         // 3. 高評価書籍 TOP5（★4以上を評価降順・同率は書籍ID昇順、同一書籍の重複許容）
         $topRatedBooks = $reviews
-            ->filter(fn(Review $review): bool => $review->rating >= 4 && $review->book !== null)
+            ->filter(fn (Review $review): bool => $review->rating >= 4 && $review->book !== null)
             ->sort(function (Review $a, Review $b): int {
                 if ($a->rating !== $b->rating) {
                     return $b->rating <=> $a->rating;
@@ -47,7 +48,7 @@ class ReadingReportService
             })
             ->take(5)
             ->map(function (Review $review): array {
-                /** @var \App\Models\Book $book */
+                /** @var Book $book */
                 $book = $review->book;
 
                 return [
@@ -67,7 +68,7 @@ class ReadingReportService
                 continue;
             }
             foreach ($review->book->genres as $genre) {
-                if (!isset($genreMap[$genre->id])) {
+                if (! isset($genreMap[$genre->id])) {
                     $genreMap[$genre->id] = [
                         'id' => $genre->id,
                         'name' => $genre->name,

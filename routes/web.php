@@ -4,10 +4,10 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\RankingController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ReviewLikeController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ReportController;
 
 // --------------------------------------------------
 // 1. 公開ルート（未ログインでもアクセス可能）
@@ -45,12 +45,12 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 
     // Issue 10 で本実装する仮ルート
-    Route::get('/reading-plans', fn() => response('Reading Plans', 200))->name('reading-plans.index');
-    Route::get('/reading-plans/create', fn() => response('Create Plan', 200))->name('reading-plans.create');
-    Route::get('/reading-plans/{readingPlan}/edit', fn() => response('Edit Plan', 200))->name('reading-plans.edit');
-    Route::get('/notifications', fn() => response('Notifications', 200))->name('notifications.index');
-    Route::patch('/notifications/{notification}/read', fn() => back())->name('notifications.read');
-    Route::patch('/notifications/read-all', fn() => back())->name('notifications.read-all');
+    Route::get('/reading-plans', fn () => response('Reading Plans', 200))->name('reading-plans.index');
+    Route::get('/reading-plans/create', fn () => response('Create Plan', 200))->name('reading-plans.create');
+    Route::get('/reading-plans/{readingPlan}/edit', fn () => response('Edit Plan', 200))->name('reading-plans.edit');
+    Route::get('/notifications', fn () => response('Notifications', 200))->name('notifications.index');
+    Route::patch('/notifications/{notification}/read', fn () => back())->name('notifications.read');
+    Route::patch('/notifications/read-all', fn () => back())->name('notifications.read-all');
 });
 
 // 3. パラメータ付き公開ルート

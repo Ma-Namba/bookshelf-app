@@ -12,7 +12,7 @@ class GoogleBooksApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_13桁ISBNでGoogleBooksAPIから書籍情報を正常取得できること(): void
+    public function test_13桁_isb_nで_google_books_ap_iから書籍情報を正常取得できること(): void
     {
         $user = User::factory()->create();
 
@@ -82,7 +82,7 @@ class GoogleBooksApiTest extends TestCase
             ]);
     }
 
-    public function test_API通信エラーやタイムアウト時は500と指定メッセージを返すこと(): void
+    public function test_ap_i通信エラーやタイムアウト時は500と指定メッセージを返すこと(): void
     {
         $user = User::factory()->create();
 
@@ -100,7 +100,7 @@ class GoogleBooksApiTest extends TestCase
 
         // 2. 接続タイムアウト例外が発生した場合
         Http::fake([
-            'https://googleapis.com*' => fn() => throw new ConnectionException('Connection timed out'),
+            'https://googleapis.com*' => fn () => throw new ConnectionException('Connection timed out'),
         ]);
 
         $this->actingAs($user)
@@ -111,7 +111,7 @@ class GoogleBooksApiTest extends TestCase
             ]);
     }
 
-    public function test_13桁数字以外のISBNの場合は外部通信せず422を返すこと(): void
+    public function test_13桁数字以外の_isb_nの場合は外部通信せず422を返すこと(): void
     {
         $user = User::factory()->create();
 

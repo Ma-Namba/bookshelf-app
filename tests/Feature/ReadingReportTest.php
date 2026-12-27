@@ -14,7 +14,7 @@ class ReadingReportTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_マイ読書レポートでユーザー固有の統計・評価分布・TOP5が正しく集計されること(): void
+    public function test_マイ読書レポートでユーザー固有の統計・評価分布・_to_p5が正しく集計されること(): void
     {
         $user = User::factory()->create();
         $otherUser = User::factory()->create();
@@ -54,8 +54,7 @@ class ReadingReportTest extends TestCase
 
                 // 2. 評価分布検証（Collection型・★1〜★5の件数：[0, 1, 0, 1, 2]）
                 $distValid = $stats['rating_distribution'] instanceof Collection
-                    && $stats['rating_distribution']->all() === array(0, 1, 0, 1, 2);
-
+                    && $stats['rating_distribution']->all() === [0, 1, 0, 1, 2];
 
                 // 3. 高評価書籍TOP5検証（重複許容・評価降順・同率ID昇順：[book1(★5), book2(★5), book1(★4)]）
                 $topBooks = $stats['top_rated_books'];
